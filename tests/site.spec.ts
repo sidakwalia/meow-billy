@@ -108,3 +108,25 @@ test("Mobile menu, pages and tablet widths", async ({ page }) => {
     }
   }
 });
+
+test("Collection photographs load at phone and desktop sizes", async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/products");
+    const cards = page.locator(".catalog .product-frame img");
+    await expect(cards).toHaveCount(products.length);
+    const photos = await cards.evaluateAll(async (images) =>
+      Promise.all(
+        images.map(async (element) => {
+          const image = element as HTMLImageElement;
+          image.loading = "eager";
+          await image.decode();
+          return image.currentSrc;
+        }),
+      ),
+    );
+    expect(new Set(photos).size).toBe(products.length);
+  }
+});

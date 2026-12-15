@@ -51,14 +51,14 @@ function Composer({ bulk, initial }: { bulk: boolean; initial: string }) {
       <label>
         Message (optional)
         <textarea
-          rows={4}
+          rows={2}
           value={note}
           maxLength={450}
           onChange={(e) => setNote(e.target.value)}
           placeholder={
             wholesale
               ? "Tell us about your store, location and quantities…"
-              : "What would you like to know?"
+              : ""
           }
         />
       </label>

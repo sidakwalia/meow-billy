@@ -39,3 +39,15 @@ export function WhatsApp() {
     </svg>
   );
 }
+
+export function Paw() {
+  return (
+    <svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+      <ellipse cx="4" cy="10" rx="3" ry="4" transform="rotate(-28 4 10)" />
+      <ellipse cx="10" cy="5" rx="3.2" ry="4.3" transform="rotate(-12 10 5)" />
+      <ellipse cx="18" cy="5" rx="3.2" ry="4.3" transform="rotate(12 18 5)" />
+      <ellipse cx="24" cy="10" rx="3" ry="4" transform="rotate(28 24 10)" />
+      <path d="M14 10C11 10 9 13 6.8 16Q3 22 9.1 23C11 23 12.3 22 14 22S17 23 19 23Q25 22 21.2 16C19 13 17 10 14 10Z" />
+    </svg>
+  );
+}

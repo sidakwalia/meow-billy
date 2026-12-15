@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { Logo, pages, WhatsApp } from "./brand";
 import { findProducts, productUrl } from "@/lib/catalog";
@@ -14,9 +14,16 @@ export function Header() {
   const [query, setQuery] = useState("");
   const modal = useRef<HTMLDialogElement>(null);
   const results = findProducts(query);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 6);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
     <header
-      className="site-head"
+      className={scrolled || menu ? "site-head raised" : "site-head"}
       onKeyDown={(e) => {
         if (e.key === "Escape") setMenu(false);
       }}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { Product, productUrl } from "@/lib/catalog";
+import { Product, products, productUrl } from "@/lib/catalog";
 
 export function Cards({
   items,
@@ -10,19 +10,26 @@ export function Cards({
   priority?: boolean;
 }) {
   return (
-    <div className="cards grid grid-cols-2 lg:grid-cols-4">
+    <div className="cards grid grid-cols-2 md:grid-cols-4">
       {items.map((p, index) => (
         <Link key={p.id} className="product" href={productUrl(p)}>
-          <div className="product-frame">
+          <div
+            className={
+              items.length === products.length &&
+              ["MBB07", "MBB08", "MBB09", "MBI01", "MBI02"].includes(p.code)
+                ? "product-frame landscape"
+                : "product-frame"
+            }
+          >
             <img
               loading={priority && index < 4 ? "eager" : "lazy"}
               fetchPriority={priority && index === 0 ? "high" : "auto"}
-              src={"/products/" + p.id + "-320.webp"}
-              srcSet={`/products/${p.id}-320.webp 320w, /products/${p.id}-640.webp 640w`}
-              sizes="(max-width:1023px) 37vw, (max-width:1600px) 18vw, 280px"
+              src={"/collection/" + p.id + "-sm.webp"}
+              srcSet={`/collection/${p.id}-sm.webp 320w, /collection/${p.id}.webp 640w`}
+              sizes="(max-width:767px) 43vw, (max-width:1600px) 22vw, 350px"
               alt=""
-              width="500"
-              height="360"
+              width="640"
+              height="480"
             />
           </div>
           <div className="flex justify-between items-center gap-2 mt-4">

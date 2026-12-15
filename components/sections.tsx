@@ -1,3 +1,4 @@
+import { Paw } from "@/components/brand";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -6,7 +7,6 @@ import {
   Leaf,
   Sofa,
   Sprout,
-  PawPrint,
 } from "lucide-react";
 
 export function Benefits() {
@@ -35,49 +35,45 @@ export function Benefits() {
 }
 
 export function Story({ full = false }: { full?: boolean }) {
+  const Title = full ? "h1" : "h2";
   return (
-    <section className="wrap story grid md:grid-cols-2 items-center">
-      <img
-        src="/story.webp"
-        alt="Ginger tabby rolling over with paws curled up"
-        width="1400"
-        height="931"
-        loading={full ? "eager" : "lazy"}
-      />
-      <div>
-        <p className="eyebrow">
-          <PawPrint size={17} />
-          Our story
-        </p>
-        {full ? (
-          <h1>
+    <section className="story">
+      <div className="wrap story-content">
+        <img
+          src="/cat-story.webp"
+          srcSet="/cat-story-small.webp 720w, /cat-story.webp 1280w"
+          sizes="(max-width:767px) 90vw, 48vw"
+          alt="Ginger tabby rolling over with paws curled up"
+          width="1280"
+          height="852"
+          loading={full ? "eager" : "lazy"}
+        />
+        <div>
+          <p className="eyebrow">
+            <Paw />
+            Our story
+          </p>
+          <Title>
             Made in India,
             <br />
             <em>for cats.</em>
-          </h1>
-        ) : (
-          <h2>
-            From cardboard
-            <br />
-            to <em>cat furniture.</em>
-          </h2>
-        )}
-        <p className="copy">
-          Every cat owner knows the appeal of an empty cardboard box. At Meow
-          Billy, we draw on decades of packaging experience to turn that
-          familiar material into a place to scratch, play and sleep.
-        </p>
-        {full ? (
+          </Title>
+          <p className="copy">
+            Every cat owner knows the appeal of an empty cardboard box. At Meow
+            Billy, we draw on decades of packaging experience to turn that
+            familiar material into a place to scratch, play and sleep.
+          </p>
           <p className="copy">
             In Sonipat, Haryana, we design and make scratchers under one roof.
             We combine precision cutting with hand finishing, source materials
             locally and recycle our offcuts.
           </p>
-        ) : (
-          <Link className="text-link" href="/about">
-            More about us <ArrowRight size={18} />
-          </Link>
-        )}
+          {!full && (
+            <Link className="text-link" href="/about">
+              More about us <ArrowRight size={18} />
+            </Link>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -86,6 +82,16 @@ export function Story({ full = false }: { full?: boolean }) {
 export function Wholesale() {
   return (
     <section className="wholesale">
+      <img
+        alt=""
+        className="trade-cat"
+        src="/wholesale.webp"
+        srcSet="/wholesale-small.webp 820w, /wholesale.webp 1800w"
+        sizes="(max-width:767px) 106vw, 71vw"
+        width="1800"
+        height="684"
+        loading="lazy"
+      />
       <div className="wrap">
         <div>
           <h2>Stock Meow Billy</h2>

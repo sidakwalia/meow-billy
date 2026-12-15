@@ -23,23 +23,25 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <Header />
         <main id="main">{children}</main>
-        <footer className="wrap">
-          <div className="footer-row">
-            <Logo />
-            <nav aria-label="Footer">
-              {pages.map(([title, url]) => (
-                <Link key={url} href={url}>
-                  {title}
-                </Link>
-              ))}
-            </nav>
-            <div className="grid gap-1">
-              <a href={"mailto:" + email}>{email}</a>
-              <a href={"tel:+" + number}>+91 98100 10764</a>
+        <footer>
+          <div className="wrap">
+            <div className="footer-row">
+              <Logo />
+              <nav aria-label="Footer">
+                {pages.map(([title, url]) => (
+                  <Link key={url} href={url}>
+                    {title}
+                  </Link>
+                ))}
+              </nav>
+              <div className="grid gap-1">
+                <a href={"mailto:" + email}>{email}</a>
+                <a href={"tel:+" + number}>+91 98100 10764</a>
+              </div>
             </div>
-          </div>
-          <div className="copyright">
-            © {new Date().getFullYear()} Meow Billy. All rights reserved.
+            <div className="copyright">
+              © {new Date().getFullYear()} Meow Billy. All rights reserved.
+            </div>
           </div>
         </footer>
       </body>
